@@ -740,6 +740,34 @@
       white-space: nowrap;
     }
 
+    .more-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: 18px;
+      padding: 14px 18px;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--pine);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .more-toggle:hover {
+      border-color: var(--pine);
+      background: var(--sky-soft);
+    }
+
+    .more-toggle[hidden] {
+      display: none;
+    }
+
     .more-books {
       margin-top: 22px;
       text-align: center;
@@ -1658,6 +1686,10 @@
         </article>
       </div>
 
+      <button class="more-toggle" id="moreToggle" type="button" aria-expanded="false">
+        전체 45권 더 보기 (37권 더 있음) ↓
+      </button>
+
       <div class="more-books">
         <a class="btn-secondary" href="https://hong0724.upaper.kr/category" target="_blank" rel="noopener">
           전체 도서 보러가기 →
@@ -1699,9 +1731,10 @@
 
   <script>
     const buttons = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.book-card');
-    const heads = document.querySelectorAll('.group-head');
+    const cards = Array.from(document.querySelectorAll('.book-card'));
     const countEl = document.getElementById('filterCount');
+    const grid = document.getElementById('booksGrid');
+    const moreBtn = document.getElementById('moreToggle');
     const labels = {
       all: '전체',
       body: '몸상식 · 영양',
@@ -1710,26 +1743,78 @@
       essay: '필사 · 기타',
       kids: '어린이 식습관 동화'
     };
+    // 처음에는 상위 8권만 보여 주고, 원할 때만 펼친다
+    const PREVIEW = 8;
+    let currentFilter = 'all';
+    let expanded = false;
+
+    // 그룹 제목과 그 그룹의 책을 묶어, 책이 하나도 안 보이면 제목도 숨긴다
+    const groups = [];
+    if (grid) {
+      let group = { head: null, cards: [] };
+      groups.push(group);
+      Array.from(grid.children).forEach(el => {
+        if (el.classList.contains('group-head')) {
+          group = { head: el, cards: [] };
+          groups.push(group);
+        } else if (el.classList.contains('book-card')) {
+          group.cards.push(el);
+        }
+      });
+    }
+
+    function render() {
+      const matches = cards.filter(c => currentFilter === 'all' || c.dataset.cat === currentFilter);
+      const shown = expanded ? matches : matches.slice(0, PREVIEW);
+      const visible = new Set(shown);
+
+      cards.forEach(card => card.classList.toggle('hidden', !visible.has(card)));
+      groups.forEach(g => {
+        if (!g.head) return;
+        const anyVisible = g.cards.some(card => visible.has(card));
+        g.head.classList.toggle('hidden', currentFilter !== 'all' || !anyVisible);
+      });
+
+      const rest = matches.length - visible.size;
+      if (moreBtn) {
+        if (matches.length <= PREVIEW) {
+          moreBtn.hidden = true;
+        } else if (rest > 0) {
+          moreBtn.hidden = false;
+          moreBtn.textContent = labels[currentFilter] + ' ' + matches.length + '권 더 보기 (' + rest + '권 더 있음) ↓';
+          moreBtn.setAttribute('aria-expanded', 'false');
+        } else {
+          moreBtn.hidden = false;
+          moreBtn.textContent = '접기 ↑';
+          moreBtn.setAttribute('aria-expanded', 'true');
+        }
+      }
+
+      if (countEl) {
+        countEl.textContent = (currentFilter === 'all' ? '전체 ' : labels[currentFilter] + ' ')
+          + matches.length + '권'
+          + (rest > 0 ? ' · 지금 ' + visible.size + '권 먼저 보기' : '');
+      }
+    }
 
     buttons.forEach(btn => {
       btn.addEventListener('click', () => {
         buttons.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        let shown = 0;
-        cards.forEach(card => {
-          const show = (filter === 'all' || card.dataset.cat === filter);
-          card.classList.toggle('hidden', !show);
-          if (show) shown++;
-        });
-        heads.forEach(h => h.classList.toggle('hidden', filter !== 'all'));
-        if (countEl) {
-          countEl.textContent = filter === 'all'
-            ? '전체 ' + shown + '권'
-            : labels[filter] + ' ' + shown + '권';
-        }
+        currentFilter = btn.dataset.filter;
+        expanded = false;
+        render();
       });
     });
+
+    if (moreBtn) {
+      moreBtn.addEventListener('click', () => {
+        expanded = !expanded;
+        render();
+      });
+    }
+
+    render();
   </script>
 </body>
 </html>
