@@ -319,7 +319,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 15%;
+      object-position: center center;
       display: block;
     }
 
@@ -782,7 +782,13 @@
 
     @media (min-width: 640px) {
       .channel-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .channel-grid {
+        grid-template-columns: repeat(4, 1fr);
       }
     }
 
@@ -1707,6 +1713,10 @@
       </div>
 
       <div class="channel-grid">
+        <a class="channel-item" href="https://www.youtube.com/@psybookpub" target="_blank" rel="noopener">
+          <strong>▶️ 유튜브 사이북 [PsyBook]</strong>
+          <span>건강습관 · 숏츠 · 신간 안내 (@psybookpub)</span>
+        </a>
         <a class="channel-item" href="https://blog.naver.com/dangcoach_diet" target="_blank" rel="noopener">
           <strong>📝 네이버 블로그</strong>
           <span>건강 · 영양 · 라이프스타일 칼럼</span>
