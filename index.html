@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>사이북 | 건강습관연구소</title>
+  <style>
+    :root {
+      --bg: #F6F7FC;
+      --surface: #FFFFFF;
+      --surface-alt: #EFEBF9;
+      --sky-soft: #E7F0FD;
+      --pink-soft: #FDEBF3;
+      --mint-soft: #E6F5EC;
+      --ink: #25233A;
+      --ink-soft: #4F4D6B;
+      --muted: #7C7A96;
+      --accent: #D65B8C;
+      --accent-hover: #BF4677;
+      --pine: #6088D8;
+      --lilac: #9A84D8;
+      --mint: #3F8F63;
+      --line: rgba(96, 136, 216, 0.16);
+      --shadow: 0 10px 30px rgba(96, 108, 170, 0.10);
+      --radius: 18px;
+      --font-serif: "Hahmlet", Georgia, serif;
+      --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171726;
+        --surface: #202034;
+        --surface-alt: #2B2844;
+        --sky-soft: #222E47;
+        --pink-soft: #382334;
+        --mint-soft: #1D3529;
+        --ink: #F4F2FA;
+        --ink-soft: #CECCE0;
+        --muted: #9895B3;
+        --accent: #EE7AA7;
+        --accent-hover: #F58EB6;
+        --pine: #7EA5F0;
+        --lilac: #B39FF0;
+        --mint: #7ECBA0;
+        --line: rgba(179, 159, 240, 0.18);
+        --shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      padding-bottom: calc(48px + env(safe-area-inset-bottom));
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 247, 252, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .topbar {
+        background: rgba(23, 23, 38, 0.9);
+      }
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.96rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-en {
+      display: none;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    @media (min-width: 540px) {
+      .brand { font-size: 1.05rem; }
+      .brand-en { display: inline; }
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 540px) {
+      .nav-links { gap: 14px; font-size: 0.88rem; }
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 40px 0 32px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 760px) {
+      .hero {
+        padding: 60px 0 44px;
+        grid-template-columns: 1.25fr 0.75fr;
+        align-items: center;
+        gap: 36px;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--sky-soft);
+      color: var(--pine);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 4.4vw, 2.55rem);
+      line-height: 1.3;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--ink-soft);
+      margin-bottom: 24px;
+      max-width: 54ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.96rem;
+      padding: 14px 22px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(214, 91, 140, 0.28);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      font-weight: 600;
+      font-size: 0.94rem;
+      padding: 14px 20px;
+      border-radius: 12px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--pine);
+      transform: translateY(-1px);
+    }
+
+    /* Profile Card */
+    .profile-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #D65B8C 0%, #9A84D8 55%, #6088D8 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .profile-name {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+
+    .profile-role {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .profile-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--surface-alt);
+      padding: 10px 6px;
+      border-radius: 12px;
+    }
+
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .profile-note {
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+
+    /* Section */
+    section {
+      padding: 36px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .sec-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .sec-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.32rem, 3vw, 1.7rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .sec-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Counseling Cards */
+    .pillars {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 700px) {
+      .pillars {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .pillar {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .pillar-num {
+      font-family: var(--font-serif);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .pillar h3 {
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .pillar p {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+
+    .consult-banner {
+      background: linear-gradient(135deg, #435796 0%, #7C66B8 55%, #B85B88 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 700px) {
+      .consult-banner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 28px 30px;
+      }
+    }
+
+    .consult-banner h3 {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+
+    .consult-banner p {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* Books Filter */
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      -webkit-overflow-scrolling: touch;
+      min-width: 0;
+    }
+
+    .filter-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-soft);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--pine);
+      color: #FFFFFF;
+      border-color: var(--pine);
+    }
+
+    .filter-count {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .books-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .books-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .group-head {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0 2px;
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .group-head:first-child {
+      margin-top: 0;
+    }
+
+    .group-head::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .group-head span {
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .group-head.hidden {
+      display: none;
+    }
+
+    .book-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .book-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--pine);
+    }
+
+    .book-card.hidden {
+      display: none;
+    }
+
+    /* Book cover thumbnail */
+    .book-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .book-thumb {
+      position: relative;
+      flex-shrink: 0;
+      display: block;
+      width: 77px;
+      height: 110px;
+      border-radius: 3px 5px 5px 3px;
+      background: var(--surface-alt);
+      box-shadow: 0 7px 16px rgba(37, 35, 58, 0.18), 0 1px 2px rgba(37, 35, 58, 0.16);
+      overflow: hidden;
+    }
+
+    /* thin book spine on the left edge */
+    .book-thumb::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 6px;
+      background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.20) 0%,
+        rgba(255, 255, 255, 0.16) 55%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      pointer-events: none;
+    }
+
+    .book-cover {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .book-body {
+      min-width: 0;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .book-thumb {
+        box-shadow: 0 7px 18px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    @media (max-width: 380px) {
+      .book-main {
+        gap: 12px;
+      }
+
+      .book-thumb {
+        width: 68px;
+        height: 97px;
+      }
+    }
+
+    .book-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--sky-soft);
+      color: var(--pine);
+      margin-bottom: 8px;
+    }
+
+    .book-tag.habit {
+      background: var(--surface-alt);
+      color: var(--lilac);
+    }
+
+    .book-tag.kdp {
+      background: var(--pink-soft);
+      color: var(--accent);
+    }
+
+    .book-tag.mind {
+      background: var(--pink-soft);
+      color: var(--accent);
+    }
+
+    .book-tag.kids {
+      background: var(--mint-soft);
+      color: var(--mint);
+    }
+
+    .book-title {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+
+    .book-desc {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .book-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+    }
+
+    .book-foot small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .book-link {
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .more-books {
+      margin-top: 22px;
+      text-align: center;
+    }
+
+    /* Channels & Footer */
+    .channel-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .channel-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .channel-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .channel-item strong {
+      font-size: 0.95rem;
+    }
+
+    .channel-item span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 20px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand">
+        사이북 | 건강습관연구소
+        <span class="brand-en">Psybook</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#consult">1:1 상담</a>
+        <a href="#books">출간 도서</a>
+        <a href="#channels">채널·문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Hero -->
+    <div class="hero">
+      <div>
+        <div class="eyebrow">🌿 사이북 | 건강습관연구소 · 1:1 건강·영양 상담</div>
+        <h1>검진표 숫자, 이제 <span>혼자 고민하지 마세요</span></h1>
+        <p class="hero-desc">
+          40~60대, 몸의 변화가 시작되는 시기의 건강검진표·3일 식사 기록·영양제를 1:1로 함께 읽고 정리합니다.
+          넘치는 건강 정보 속에서 내 몸에 맞는 것만 골라, 오늘 바로 실천할 수 있는 건강한 습관을 책과 상담으로 전합니다.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSd3zI2IA5isjHOGi703PZzBBpK0VLELg8_e4hw9FuqAfEaHRA/viewform" target="_blank" rel="noopener">
+            1:1 건강상담 신청하기 →
+          </a>
+          <a class="btn-secondary" href="#books">
+            📚 출간 도서 45권 보기
+          </a>
+        </div>
+      </div>
+
+      <aside class="profile-card">
+        <div class="profile-header">
+          <div class="avatar">배</div>
+          <div>
+            <div class="profile-name">배홍숙 (심영)</div>
+            <div class="profile-role">임상영양사 · 영양학 박사 · 사이북 대표</div>
+          </div>
+        </div>
+        <div class="profile-stats">
+          <div class="stat-box">
+            <div class="stat-num">20년+</div>
+            <div class="stat-label">영양·상담 경력</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">43권+</div>
+            <div class="stat-label">전자책 출간</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">KDP</div>
+            <div class="stat-label">아마존 영문 출간</div>
+          </div>
+        </div>
+        <p class="profile-note">
+          20년 이상 건강·영양 강의와 상담 현장에서 만난 분들의 질문을 한 권의 책으로 써 왔습니다.
+          넘치는 건강 정보 대신 내 몸에 맞는 것만 골라, 1:1로 함께 점검합니다.
+        </p>
+      </aside>
+    </div>
+
+    <!-- Counseling -->
+    <section id="consult">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">1:1 Consulting</div>
+          <h2 class="sec-title">1:1 건강습관 점검, 이렇게 함께 봐요</h2>
+        </div>
+      </div>
+
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-num">01 · 영양제 정리</div>
+          <h3>안 먹어도 되는 영양제를 골라냅니다</h3>
+          <p>성분 중복을 덜어 매달 나가는 영양제 비용을 줄입니다.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">02 · 생활습관 루틴</div>
+          <h3>오늘부터 바꿀 수 있는 식사·운동·수면 습관을 함께 정합니다</h3>
+          <p>부담 없이 시작해 꾸준히 이어지는 나만의 루틴을 만듭니다.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">03 · 검진표 · 진료 준비</div>
+          <h3>다음 검진 때 병원에서 물어볼 것을 세 줄로 정리해 드립니다</h3>
+          <p>짧은 진료 시간에도 핵심을 놓치지 않도록 검진 수치 흐름을 함께 읽습니다.</p>
+        </div>
+      </div>
+
+      <div class="consult-banner">
+        <div>
+          <h3>40~60대 1:1 건강습관 상담</h3>
+          <p>대면(서울 성북구 장위동) · 비대면 온라인(전국) 진행 | 신청서 작성 후 일정을 안내해 드립니다.</p>
+        </div>
+        <a class="btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSd3zI2IA5isjHOGi703PZzBBpK0VLELg8_e4hw9FuqAfEaHRA/viewform" target="_blank" rel="noopener">
+          구글폼으로 신청하기 →
+        </a>
+      </div>
+    </section>
+
+    <!-- Books -->
+    <section id="books">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Psybook Library</div>
+          <h2 class="sec-title">사이북 출간 도서</h2>
+        </div>
+        <p class="sec-note">국내 전자책 43권 · 아마존 영문판 2권 = 45권</p>
+      </div>
+
+      <div class="filter-row" role="tablist" aria-label="도서 분류">
+        <button class="filter-btn active" data-filter="all">전체 보기</button>
+        <button class="filter-btn" data-filter="body">몸상식 · 영양</button>
+        <button class="filter-btn" data-filter="habit">하루 한장 습관</button>
+        <button class="filter-btn" data-filter="kdp">아마존 영문판</button>
+        <button class="filter-btn" data-filter="essay">필사 · 기타</button>
+        <button class="filter-btn" data-filter="kids">어린이 식습관 동화</button>
+      </div>
+
+      <p class="filter-count" id="filterCount">전체 45권</p>
+
+      <div class="books-grid" id="booksGrid">
+        <div class="group-head" data-group="body">
+          몸상식 · 영양 <span>18권 · 1:1 상담에서 가장 먼저 쓰는 책</span>
+        </div>
+        <article class="book-card" data-cat="body">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1221569.jpg" alt="건강하려면 반드시 알아야 할 최소한의 몸상식 – 혈당편 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag">몸상식</span>
+              <h3 class="book-title">건강하려면 반드시 알아야 할 최소한의 몸상식 – 혈당편</h3>
+              <p class="book-desc">공복혈당과 식후 혈당이 오르는 원리부터, 오늘 식탁에서 바꿀 기준까지.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 10,000원 <small>7일대여 5,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1221569" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="body">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1221654.jpg" alt="건강하려면 반드시 알아야 할 최소한의 몸상식 - 다이어트편 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag">몸상식</span>
+              <h3 class="book-title">건강하려면 반드시 알아야 할 최소한의 몸상식 - 다이어트편</h3>
+              <p class="book-desc">이번엔 진짜 성공하고 싶은 분을 위한, 요요 없는 감량과 유지의 기준.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 10,000원 <small>7일대여 5,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1221654" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="body">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1221719.jpg" alt="건강하려면 반드시 알아야 할 최소한의 몸상식 – 혈압편 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag">몸상식</span>
+              <h3 class="book-title">건강하려면 반드시 알아야 할 최소한의 몸상식 – 혈압편</h3>
+              <p class="book-desc">혈압은 숫자가 아니라 혈관의 나이 — 고혈압 판정 뒤에 바꿀 생활 기준.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 10,000원 <small>7일대여 5,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1221719" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="body">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1221755.jpg" alt="건강하려면 반드시 알아야 할 최소한의 몸상식 – 콜레스테롤편 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag">몸상식</span>
+              <h3 class="book-title">건강하려면 반드시 알아야 할 최소한의 몸상식 – 콜레스테롤편</h3>
+              <p class="book-desc">LDL·HDL·중성지방 숫자를 읽고, 식단에서 조정할 지점을 짚어 줍니다.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 10,000원 <small>7일대여 5,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1221755" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="body">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1221762.jpg" alt="건강하려면 반드시 알아야 할 최소한의 몸상식 – 건강검진편 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag">몸상식</span>
+              <h3 class="book-title">건강하려면 반드시 알아야 할 최소한의 몸상식 – 건강검진편</h3>
+              <p class="book-desc">검진표 한 장으로 내 몸 전체를 읽는 법, 항목별 수치의 의미와 추적 포인트.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 10,000원 <small>7일대여 5,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1221762" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="body">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1223764.jpg" alt="&lt;영양의 미학&gt; 제1권 - 파이토케미컬 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag">영양의 미학 1권</span>
+              <h3 class="book-title">&lt;영양의 미학&gt; 제1권 - 파이토케미컬</h3>
+              <p class="book-desc">하루의 끝, 눈도 마음도 지쳐 있을 때 보는 파이토케미컬 이야기.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 3,000원 <small>7일대여 1,500원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1223764" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="body">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1223805.jpg" alt="&lt;영양의 미학&gt; 제2권 - 탄수화물 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag">영양의 미학 2권</span>
+              <h3 class="book-title">&lt;영양의 미학&gt; 제2권 - 탄수화물</h3>
+              <p class="book-desc">기운이 바닥나 아무것도 손에 잡히지 않는 날 보는 탄수화물 이야기.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 3,000원 <small>7일대여 1,500원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1223805" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="body">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1223908.jpg" alt="&lt;영양의 미학&gt; 제3권 - 단백질 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag">영양의 미학 3권</span>
+              <h3 class="book-title">&lt;영양의 미학&gt; 제3권 - 단백질</h3>
+              <p class="book-desc">무언가 자꾸 흐트러지고 무너지는 것 같을 때 보는 단백질 이야기.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 3,000원 <small>7일대여 1,500원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1223908" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="body">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1224658.jpg" alt="&lt;영양의 미학&gt; 제4권 - 지방 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag">영양의 미학 4권</span>
+              <h3 class="book-title">&lt;영양의 미학&gt; 제4권 - 지방</h3>
+              <p class="book-desc">날카롭게 곤두서고 메마르는 날을 위한 지방 이야기.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 3,000원 <small>7일대여 1,500원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1224658" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="body">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1224731.jpg" alt="&lt;영양의 미학&gt; 제5권 - 수분 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag">영양의 미학 5권</span>
+              <h3 class="book-title">&lt;영양의 미학&gt; 제5권 - 수분</h3>
+              <p class="book-desc">자꾸 쌓이고 무거워지는 느낌일 때 보는 수분 이야기.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 3,000원 <small>7일대여 1,500원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1224731" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="body">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1224947.jpg" alt="&lt;영양의 미학&gt; 제6권 - 식이섬유 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag">영양의 미학 6권</span>
+              <h3 class="book-title">&lt;영양의 미학&gt; 제6권 - 식이섬유</h3>
+              <p class="book-desc">무뎌지고 안으로 가라앉는 날의 식이섬유 이야기.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 3,000원 <small>7일대여 1,500원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1224947" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="body">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1225007.jpg" alt="&lt;영양의 미학&gt; 제7권 - 비타민 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag">영양의 미학 7권</span>
+              <h3 class="book-title">&lt;영양의 미학&gt; 제7권 - 비타민</h3>
+              <p class="book-desc">흐릿하고 빛바래는 것만 같을 때 보는 비타민 이야기.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 3,000원 <small>7일대여 1,500원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1225007" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="body">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1225124.jpg" alt="&lt;영양의 미학&gt; 제8권 - 미네랄 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag">영양의 미학 8권</span>
+              <h3 class="book-title">&lt;영양의 미학&gt; 제8권 - 미네랄</h3>
+              <p class="book-desc">자꾸 흔들리고 어딘가 헐거워진 느낌일 때 보는 미네랄 이야기.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 3,000원 <small>7일대여 1,500원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1225124" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="body">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1211002.jpg" alt="오메가3 먹는다면 반드시 알아야 할 상식 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag">먹는다면 상식</span>
+              <h3 class="book-title">오메가3 먹는다면 반드시 알아야 할 상식</h3>
+              <p class="book-desc">지금 드시는 그 캡슐, 뒷면을 함께 읽어 보는 오메가3 선택 기준.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 5,000원 <small>7일대여 3,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1211002" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="body">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1211060.jpg" alt="비타민D 먹는다면 반드시 알아야 할 상식 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag">먹는다면 상식</span>
+              <h3 class="book-title">비타민D 먹는다면 반드시 알아야 할 상식</h3>
+              <p class="book-desc">온몸이 쑤시고 뻐근한 날, 비타민D를 고르고 먹는 기준.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 5,000원 <small>7일대여 3,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1211060" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="body">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1211137.jpg" alt="유산균 먹는다면 반드시 알아야 할 상식 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag">먹는다면 상식</span>
+              <h3 class="book-title">유산균 먹는다면 반드시 알아야 할 상식</h3>
+              <p class="book-desc">지금 드시는 유산균, 뒷면의 균주와 보관법까지 함께 확인합니다.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 5,000원 <small>7일대여 3,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1211137" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="body">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1211431.jpg" alt="마그네슘 먹는다면 반드시 알아야 할 상식 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag">먹는다면 상식</span>
+              <h3 class="book-title">마그네슘 먹는다면 반드시 알아야 할 상식</h3>
+              <p class="book-desc">눈 밑이 파르르 떨리는 날, 마그네슘의 종류와 복용법 정리.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 5,000원 <small>7일대여 3,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1211431" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="body">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1211458.jpg" alt="칼슘 먹는다면 반드시 알아야 할 상식 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag">먹는다면 상식</span>
+              <h3 class="book-title">칼슘 먹는다면 반드시 알아야 할 상식</h3>
+              <p class="book-desc">살짝 넘어졌는데 뼈에 금이 갔다면 — 칼슘과 흡수 도우미 이야기.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 5,000원 <small>7일대여 3,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1211458" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+
+        <div class="group-head" data-group="habit">
+          하루 한장 습관 <span>5권 · 매일 한 장, 30일 시리즈</span>
+        </div>
+        <article class="book-card" data-cat="habit">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1207837.jpg" alt="하루 한장, 뇌가 젊어지는 습관 30 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag habit">하루 한장 1</span>
+              <h3 class="book-title">하루 한장, 뇌가 젊어지는 습관 30</h3>
+              <p class="book-desc">생활 속 작은 자극과 영양 습관으로 머리를 맑게 유지하는 30일 실천 노트.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 3,000원 <small>7일대여 1,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1207837" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="habit">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1208065.jpg" alt="하루 한장, 잠 잘오는 습관 30 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag habit">하루 한장 2</span>
+              <h3 class="book-title">하루 한장, 잠 잘오는 습관 30</h3>
+              <p class="book-desc">아침 햇빛부터 저녁 온도와 휴식 리듬까지, 깊은 잠을 부르는 30가지 습관.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 3,000원 <small>7일대여 1,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1208065" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="habit">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1208179.jpg" alt="하루 한장, 갱년기 전성기 습관 30 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag habit">하루 한장 3</span>
+              <h3 class="book-title">하루 한장, 갱년기 전성기 습관 30</h3>
+              <p class="book-desc">식단·근력·수면·마음 돌봄까지, 제2의 전성기를 여는 30가지 일상 습관.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 3,000원 <small>7일대여 1,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1208179" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="habit">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1208344.jpg" alt="하루 한장, 당뇨잡는 혈당습관 30 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag habit">하루 한장 4</span>
+              <h3 class="book-title">하루 한장, 당뇨잡는 혈당습관 30</h3>
+              <p class="book-desc">어려운 식단표 대신 매일 한 장씩 따라 하는 식사 순서와 혈당 루틴 30가지.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 3,000원 <small>7일대여 1,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1208344" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="habit">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1208348.jpg" alt="하루 한장, 나를 리셋하는 습관 30 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag habit">하루 한장 5</span>
+              <h3 class="book-title">하루 한장, 나를 리셋하는 습관 30</h3>
+              <p class="book-desc">가짜 식욕과 무기력을 내려놓고 하루의 주도권을 되찾는 30일의 작은 변화.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 3,000원 <small>7일대여 1,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1208348" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+
+        <div class="group-head" data-group="kdp">
+          아마존 영문판 <span>2권 · Amazon KDP</span>
+        </div>
+        <article class="book-card" data-cat="kdp">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/kdp_seoul.jpg" alt="Seoul Alleyways: A Calm Mindful Coloring Book 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag kdp">Amazon KDP</span>
+              <h3 class="book-title">Seoul Alleyways: A Calm Mindful Coloring Book</h3>
+              <p class="book-desc">서울의 고즈넉한 골목길 풍경을 손그림 라인과 짧은 명상 문장으로 담은 성인 힐링 컬러링북.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>영문 페이퍼백 $12.99</span>
+            <a class="book-link" href="https://www.amazon.com/dp/B0HW1DPNGD" target="_blank" rel="noopener">아마존 보기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="kdp">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/kdp_sharper.jpg" alt="One Page a Day: A Sharper Mind 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag kdp">Amazon KDP</span>
+              <h3 class="book-title">One Page a Day: A Sharper Mind</h3>
+              <p class="book-desc">과학적 근거 기반의 하루 한 페이지 뇌 건강 습관과 컬러링 도안을 담은 영문 습관북.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>영문 페이퍼백 $12.99</span>
+            <a class="book-link" href="https://www.amazon.com/dp/B0HW42XMHZ" target="_blank" rel="noopener">아마존 보기 →</a>
+          </div>
+        </article>
+
+        <div class="group-head" data-group="essay">
+          필사 · 마음건강 · 기타 <span>8권 · 하루 10분 마음 돌봄</span>
+        </div>
+        <article class="book-card" data-cat="essay">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1204924.jpg" alt="마음이 소란할 땐, 옛 문장을 씁니다 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag mind">필사 1</span>
+              <h3 class="book-title">마음이 소란할 땐, 옛 문장을 씁니다</h3>
+              <p class="book-desc">불안과 무기력을 잠재우는 하루 10분, 30일간의 문학 필사.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 2,000원 <small>10일대여 500원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1204924" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="essay">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1212468.jpg" alt="마음이 소란할 땐, 옛 문장을 씁니다 2 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag mind">필사 2</span>
+              <h3 class="book-title">마음이 소란할 땐, 옛 문장을 씁니다 2</h3>
+              <p class="book-desc">번아웃과 일상 피로를 씻어내는 하루 10분, 30일간의 문학 치유.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 2,000원 <small>10일대여 1,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1212468" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="essay">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1212582.jpg" alt="마음이 소란할 땐, 옛 문장을 씁니다 3 (자존감 편) 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag mind">필사 3</span>
+              <h3 class="book-title">마음이 소란할 땐, 옛 문장을 씁니다 3 (자존감 편)</h3>
+              <p class="book-desc">비교와 자책을 잠재우는 하루 10분, 30일간의 자존감 필사.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 2,000원 <small>10일대여 1,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1212582" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="essay">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1222982.jpg" alt="나를 사랑하는 100가지 방법 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag mind">에세이</span>
+              <h3 class="book-title">나를 사랑하는 100가지 방법</h3>
+              <p class="book-desc">남에게는 다정한 내가 나에게만 못되던 날, 나를 돌보는 100가지 작은 방법.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 6,900원 <small>7일대여 3,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1222982" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="essay">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1222115.jpg" alt="40대 시험관, 늦지 않았어요(1권. 준비편) 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag mind">시험관 1권</span>
+              <h3 class="book-title">40대 시험관, 늦지 않았어요(1권. 준비편)</h3>
+              <p class="book-desc">산전 검사부터 착상 100일 식단, 세포를 깨우는 영양제 세팅까지의 준비 기록.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 5,000원 <small>7일대여 3,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1222115" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="essay">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1222254.jpg" alt="40대 시험관, 해낼수 있어요! (2권. 시술편) 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag mind">시험관 2권</span>
+              <h3 class="book-title">40대 시험관, 해낼수 있어요! (2권. 시술편)</h3>
+              <p class="book-desc">과배란부터 난자 채취까지, 시술 과정과 마음 관리의 기록.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 5,000원 <small>7일대여 3,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1222254" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="essay">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1223588.jpg" alt="오늘부터 AI 건강 루틴 - 건강수명을 바꾸는 하루 10분의 습관 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag mind">건강 루틴</span>
+              <h3 class="book-title">오늘부터 AI 건강 루틴 - 건강수명을 바꾸는 하루 10분의 습관</h3>
+              <p class="book-desc">부모님께 영양제를 하나 더 사드리는 대신, 스스로 건강을 돌보는 하루 10분.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 5,000원 <small>7일대여 3,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1223588" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="essay">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1218686.jpg" alt="건강기능식품 오프라인 매장 살아남기 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag mind">건기식</span>
+              <h3 class="book-title">건강기능식품 오프라인 매장 살아남기</h3>
+              <p class="book-desc">온라인 탓이 아닌 시장의 변화 — 오프라인 매장이 살아남는 방법.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 5,000원 <small>7일대여 3,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1218686" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+
+        <div class="group-head" data-group="kids">
+          어린이 식습관 동화 <span>12권 · 아이와 함께 읽는 시리즈</span>
+        </div>
+        <article class="book-card" data-cat="kids">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1234895.jpg" alt="쿨셰프의 냉장고 던전 1 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag kids">냉장고 던전 1</span>
+              <h3 class="book-title">쿨셰프의 냉장고 던전 1</h3>
+              <p class="book-desc">칼슘과 뼈를 주제로, 잔소리 없이 편식이 달라지는 초등 식생활 자립 동화.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 10,000원 <small>7일대여 5,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1234895" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="kids">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1234899.jpg" alt="쿨셰프의 냉장고 던전 2 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag kids">냉장고 던전 2</span>
+              <h3 class="book-title">쿨셰프의 냉장고 던전 2</h3>
+              <p class="book-desc">영양성분표 읽기를 주제로, 간식 선택이 달라지는 초등 식생활 자립 동화.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 10,000원 <small>7일대여 5,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1234899" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="kids">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1206110.jpg" alt="마법 숟가락 대장과 냠냠 탐험대 1 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag kids">냠냠 탐험대 1</span>
+              <h3 class="book-title">마법 숟가락 대장과 냠냠 탐험대 1</h3>
+              <p class="book-desc">뽀글뽀글 초록 숲의 비밀 — 브로콜리 편. 전쟁 같은 식탁이 놀이터로 변하는 식습관 동화.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 5,000원 <small>7일대여 1,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1206110" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="kids">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1206111.jpg" alt="마법 숟가락 대장과 냠냠 탐험대 2 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag kids">냠냠 탐험대 2</span>
+              <h3 class="book-title">마법 숟가락 대장과 냠냠 탐험대 2</h3>
+              <p class="book-desc">주황색 보물 궁전의 비밀 — 당근 편. 전쟁 같은 식탁이 보물찾기로 변하는 식습관 동화.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 5,000원 <small>7일대여 1,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1206111" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="kids">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1206517.jpg" alt="마법 숟가락 대장과 냠냠 탐험대 3 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag kids">냠냠 탐험대 3</span>
+              <h3 class="book-title">마법 숟가락 대장과 냠냠 탐험대 3</h3>
+              <p class="book-desc">시금치 줄타기 서커스 — 시금치 편. 전쟁 같은 식탁이 서커스장으로 변하는 식습관 동화.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 5,000원 <small>7일대여 1,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1206517" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="kids">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1206178.jpg" alt="마법 숟가락 대장과 냠냠 탐험대 4 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag kids">냠냠 탐험대 4</span>
+              <h3 class="book-title">마법 숟가락 대장과 냠냠 탐험대 4</h3>
+              <p class="book-desc">춤추는 알록달록 무지개 물고기 — 피망·파프리카 편. 전쟁 같은 식탁이 바닷속으로 변하는 식습관 동화.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 5,000원 <small>7일대여 1,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1206178" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="kids">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1206292.jpg" alt="마법 숟가락 대장과 냠냠 탐험대 5 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag kids">냠냠 탐험대 5</span>
+              <h3 class="book-title">마법 숟가락 대장과 냠냠 탐험대 5</h3>
+              <p class="book-desc">땅속 요정들의 반짝이는 눈물 — 양배추 편. 전쟁 같은 식탁이 요정 숲으로 변하는 식습관 동화.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 5,000원 <small>7일대여 1,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1206292" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="kids">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1206519.jpg" alt="마법 숟가락 대장과 냠냠 탐험대 6 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag kids">냠냠 탐험대 6</span>
+              <h3 class="book-title">마법 숟가락 대장과 냠냠 탐험대 6</h3>
+              <p class="book-desc">미끌미끌 우주 미끄럼틀 — 가지 편. 전쟁 같은 식탁이 놀이터로 변하는 식습관 동화.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 5,000원 <small>7일대여 1,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1206519" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="kids">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1206526.jpg" alt="마법 숟가락 대장과 냠냠 탐험대 7 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag kids">냠냠 탐험대 7</span>
+              <h3 class="book-title">마법 숟가락 대장과 냠냠 탐험대 7</h3>
+              <p class="book-desc">떼굴떼굴 무지개 자갈밭 — 콩 편. 전쟁 같은 식탁이 놀이터로 변하는 식습관 동화.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 5,000원 <small>7일대여 1,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1206526" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="kids">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1206540.jpg" alt="마법 숟가락 대장과 냠냠 탐험대 8 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag kids">냠냠 탐험대 8</span>
+              <h3 class="book-title">마법 숟가락 대장과 냠냠 탐험대 8</h3>
+              <p class="book-desc">폭신폭신 하얀 솜사탕 구름 — 버섯 편. 전쟁 같은 식탁이 놀이터로 변하는 식습관 동화.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 5,000원 <small>7일대여 1,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1206540" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="kids">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1206541.jpg" alt="마법 숟가락 대장과 냠냠 탐험대 9 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag kids">냠냠 탐험대 9</span>
+              <h3 class="book-title">마법 숟가락 대장과 냠냠 탐험대 9</h3>
+              <p class="book-desc">톡 터지는 빨간 물풍선 — 토마토 편. 전쟁 같은 식탁이 놀이터로 변하는 식습관 동화.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 5,000원 <small>7일대여 1,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1206541" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+        <article class="book-card" data-cat="kids">
+          <div class="book-main">
+            <span class="book-thumb">
+              <img class="book-cover" src="covers/1206543.jpg" alt="마법 숟가락 대장과 냠냠 탐험대 10 표지" width="77" height="110" loading="lazy" decoding="async" />
+            </span>
+            <div class="book-body">
+              <span class="book-tag kids">냠냠 탐험대 10</span>
+              <h3 class="book-title">마법 숟가락 대장과 냠냠 탐험대 10</h3>
+              <p class="book-desc">매운 입김을 뿜는 하얀 용 — 양파 편. 전쟁 같은 식탁이 놀이터로 변하는 식습관 동화.</p>
+            </div>
+          </div>
+          <div class="book-foot">
+            <span>전자책 5,000원 <small>7일대여 1,000원</small></span>
+            <a class="book-link" href="https://hong0724.upaper.kr/content/1206543" target="_blank" rel="noopener">사러가기 →</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="more-books">
+        <a class="btn-secondary" href="https://hong0724.upaper.kr/category" target="_blank" rel="noopener">
+          전체 도서 보러가기 →
+        </a>
+      </div>
+    </section>
+
+    <!-- Channels -->
+    <section id="channels">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Connect</div>
+          <h2 class="sec-title">채널 및 상담 문의</h2>
+        </div>
+      </div>
+
+      <div class="channel-grid">
+        <a class="channel-item" href="https://blog.naver.com/dangcoach_diet" target="_blank" rel="noopener">
+          <strong>📝 네이버 블로그</strong>
+          <span>당코치 다이어트 · 건강 칼럼</span>
+        </a>
+        <a class="channel-item" href="https://www.threads.net/@psybook.pub" target="_blank" rel="noopener">
+          <strong>💬 스레드 @psybook.pub</strong>
+          <span>매일 건강습관 · 신간 소식</span>
+        </a>
+        <div class="channel-item">
+          <strong>✉️ 이메일 문의</strong>
+          <span>hong4125@naver.com</span>
+        </div>
+      </div>
+
+      <footer>
+        <p><strong>사이북 | 건강습관연구소 (Psybook)</strong> · 대표 배홍숙</p>
+        <p>도서 가격·대여가는 2026년 12월 15일 출간처 기준이며, 판매 정책에 따라 달라질 수 있습니다.</p>
+        <p>안내: 본 1:1 건강·영양 상담은 의료 행위나 질병의 진단·치료를 대신하지 않으며, 생활습관과 식단·영양 관리 기준을 함께 정리하는 자리입니다. 검진상 이상 소견이나 급성 증상은 반드시 전문의 진료를 우선해 주세요.</p>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.book-card');
+    const heads = document.querySelectorAll('.group-head');
+    const countEl = document.getElementById('filterCount');
+    const labels = {
+      all: '전체',
+      body: '몸상식 · 영양',
+      habit: '하루 한장 습관',
+      kdp: '아마존 영문판',
+      essay: '필사 · 기타',
+      kids: '어린이 식습관 동화'
+    };
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        let shown = 0;
+        cards.forEach(card => {
+          const show = (filter === 'all' || card.dataset.cat === filter);
+          card.classList.toggle('hidden', !show);
+          if (show) shown++;
+        });
+        heads.forEach(h => h.classList.toggle('hidden', filter !== 'all'));
+        if (countEl) {
+          countEl.textContent = filter === 'all'
+            ? '전체 ' + shown + '권'
+            : labels[filter] + ' ' + shown + '권';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
