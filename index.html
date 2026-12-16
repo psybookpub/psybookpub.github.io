@@ -415,13 +415,13 @@
 
     .stat-box {
       background: var(--surface-alt);
-      padding: 10px 6px;
+      padding: 10px 4px;
       border-radius: 12px;
     }
 
     .stat-num {
       font-family: var(--font-serif);
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 700;
       color: var(--ink);
     }
@@ -430,6 +430,17 @@
       font-size: 0.72rem;
       color: var(--muted);
       word-break: keep-all;
+    }
+
+    /* 좁은 휴대폰(360~389px)에서 스탯 세 줄이 한 줄씩 들어가도록 미세 조정 */
+    @media (max-width: 389px) {
+      .stat-box { padding: 10px 3px; }
+      .stat-label { font-size: 0.68rem; }
+    }
+
+    /* 태블릿 폭(760~979px)에서 프로필 카드가 좁아지지 않게 좌우 균등 배분 */
+    @media (min-width: 760px) and (max-width: 979px) {
+      .hero { grid-template-columns: 1fr 1fr; }
     }
 
     .profile-note {
@@ -947,12 +958,12 @@
             <div class="stat-label">영양·상담 경력</div>
           </div>
           <div class="stat-box">
-            <div class="stat-num">사이북</div>
+            <div class="stat-num">건강·영양</div>
             <div class="stat-label">도서 출간</div>
           </div>
           <div class="stat-box">
-            <div class="stat-num">KDP</div>
-            <div class="stat-label">아마존 영문 출간</div>
+            <div class="stat-num">아마존</div>
+            <div class="stat-label">영문 도서 출간</div>
           </div>
         </div>
         <p class="profile-note">
@@ -1797,12 +1808,12 @@
       </div>
 
       <button class="more-toggle" id="moreToggle" type="button" aria-expanded="false">
-        전체 도서 보러 가기 ↓
+        출간 도서 더 보기 ↓
       </button>
 
       <div class="more-books">
         <a class="btn-secondary" href="https://hong0724.upaper.kr/category" target="_blank" rel="noopener">
-          유페이퍼에서 전체 도서 보기 →
+          전체 도서 보기 →
         </a>
       </div>
     </section>
@@ -1895,7 +1906,7 @@
           moreBtn.hidden = true;
         } else if (rest > 0) {
           moreBtn.hidden = false;
-          moreBtn.textContent = '전체 도서 보러 가기 ↓';
+          moreBtn.textContent = '출간 도서 더 보기 ↓';
           moreBtn.setAttribute('aria-expanded', 'false');
         } else {
           moreBtn.hidden = false;
