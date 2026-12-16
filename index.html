@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>사이북 공식 홈페이지 | 건강습관연구소 · 배홍숙 1:1 건강영양상담</title>
-  <meta name="description" content="사이북 공식 홈페이지. 건강습관연구소 배홍숙(임상영양사·영양학 박사)이 진행하는 40~60대 건강검진표·식사일기·영양제 1:1 건강·영양 상담과 사이북 출간 도서 47권 안내.">
+  <meta name="description" content="사이북 공식 홈페이지. 건강습관연구소 배홍숙(임상영양사·영양학 박사)이 진행하는 40~60대 건강검진표·식사일기·영양제 1:1 건강·영양 상담과 사이북 출간 도서 안내.">
   <meta name="keywords" content="사이북, 사이북 공식 홈페이지, 건강습관연구소, 배홍숙, 임상영양사, 1:1 건강상담, 영양상담, 건강검진표, 식사일기, 사이북 도서">
   <meta name="author" content="배홍숙">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -16,7 +16,7 @@
   <meta property="og:locale" content="ko_KR">
   <meta property="og:url" content="https://psybookpub.github.io/">
   <meta property="og:title" content="사이북 공식 홈페이지 | 건강습관연구소 · 배홍숙">
-  <meta property="og:description" content="40~60대 검진표·식사일기·영양제 1:1 건강상담 | 배홍숙(임상영양사·영양학 박사) · 사이북 출간 도서 47권">
+  <meta property="og:description" content="40~60대 검진표·식사일기·영양제 1:1 건강상담 | 배홍숙(임상영양사·영양학 박사) · 사이북 출간 도서 안내">
   <meta property="og:image" content="https://psybookpub.github.io/og-card.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
   <meta property="og:image:alt" content="사이북 | 건강습관연구소 배홍숙 명함">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="사이북 공식 홈페이지 | 건강습관연구소">
-  <meta name="twitter:description" content="배홍숙(임상영양사·영양학 박사)의 1:1 건강·영양 상담과 사이북 출간 도서 47권 안내">
+  <meta name="twitter:description" content="배홍숙(임상영양사·영양학 박사)의 1:1 건강·영양 상담과 사이북 출간 도서 안내">
   <meta name="twitter:image" content="https://psybookpub.github.io/og-card.jpg">
   <script type="application/ld+json">
   {
@@ -923,7 +923,7 @@
             1:1 건강상담 신청하기 →
           </a>
           <a class="btn-secondary" href="#books">
-            📚 출간 도서 47권 보기
+            📚 출간 도서 보기
           </a>
         </div>
         <div class="hero-price">
@@ -947,8 +947,8 @@
             <div class="stat-label">영양·상담 경력</div>
           </div>
           <div class="stat-box">
-            <div class="stat-num">43권+</div>
-            <div class="stat-label">전자책 출간</div>
+            <div class="stat-num">국내·해외</div>
+            <div class="stat-label">도서 출간</div>
           </div>
           <div class="stat-box">
             <div class="stat-num">KDP</div>
@@ -1008,7 +1008,7 @@
           <div class="sec-kicker">Psybook Library</div>
           <h2 class="sec-title">사이북 출간 도서</h2>
         </div>
-        <p class="sec-note">국내 전자책 43권 · 아마존 영문판 4권 = 47권</p>
+        <p class="sec-note">국내 도서 · 아마존 영문판</p>
       </div>
 
       <div class="filter-row" role="tablist" aria-label="도서 분류">
@@ -1020,7 +1020,7 @@
         <button class="filter-btn" data-filter="kids">어린이 식습관 동화</button>
       </div>
 
-      <p class="filter-count" id="filterCount">전체 47권</p>
+      <p class="filter-count" id="filterCount">전체 도서</p>
 
       <div class="books-grid" id="booksGrid">
         <div class="group-head" data-group="body">
@@ -1797,12 +1797,12 @@
       </div>
 
       <button class="more-toggle" id="moreToggle" type="button" aria-expanded="false">
-        전체 47권 더 보기 (39권 더 있음) ↓
+        전체 도서 보러 가기 ↓
       </button>
 
       <div class="more-books">
         <a class="btn-secondary" href="https://hong0724.upaper.kr/category" target="_blank" rel="noopener">
-          전체 도서 보러가기 →
+          유페이퍼에서 전체 도서 보기 →
         </a>
       </div>
     </section>
@@ -1895,19 +1895,17 @@
           moreBtn.hidden = true;
         } else if (rest > 0) {
           moreBtn.hidden = false;
-          moreBtn.textContent = labels[currentFilter] + ' ' + matches.length + '권 더 보기 (' + rest + '권 더 있음) ↓';
+          moreBtn.textContent = '전체 도서 보러 가기 ↓';
           moreBtn.setAttribute('aria-expanded', 'false');
         } else {
           moreBtn.hidden = false;
-          moreBtn.textContent = '접기 ↑';
+          moreBtn.textContent = '도서 목록 접기 ↑';
           moreBtn.setAttribute('aria-expanded', 'true');
         }
       }
 
       if (countEl) {
-        countEl.textContent = (currentFilter === 'all' ? '전체 ' : labels[currentFilter] + ' ')
-          + matches.length + '권'
-          + (rest > 0 ? ' · 지금 ' + visible.size + '권 먼저 보기' : '');
+        countEl.textContent = (currentFilter === 'all' ? '전체 도서' : labels[currentFilter]);
       }
     }
 
