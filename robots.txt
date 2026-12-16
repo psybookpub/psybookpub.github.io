@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /family-archive-4378/
 
 Sitemap: https://psybookpub.github.io/sitemap.xml
